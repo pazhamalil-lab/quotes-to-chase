@@ -1,0 +1,159 @@
+FREIGHT DESK WORKS
+Simple systems for small freight offices
+hello@freightdeskworks.com.au  |  +61 2 8000 4127
+
+====================================================================
+ABOUT US
+====================================================================
+
+We are Freight Desk Works. A small team, three of us, and we only
+work with small freight forwarding offices.
+
+You know the day. The same shipment details get typed twice. A quote
+goes out and then sits there, and nobody calls it back. A client rings
+at 6:40pm, the office is shut, and by morning they have booked with
+someone else.
+
+We fix that, quietly. We build small n8n workflows and simple web
+pages that do three jobs:
+
+  1. Every new enquiry is sorted the moment it arrives.
+  2. Every quote still waiting on an answer is on one list you can see.
+  3. One weekly freight update goes out to your regular clients.
+
+No new software for your team to learn. No big rollout. It runs in the
+background, in your existing inbox, and you keep working.
+
+We serve freight offices Australia-wide, remotely. We have not met most
+of our clients in person, and that has never been a problem.
+
+====================================================================
+20 QUESTIONS WE GET ASKED
+====================================================================
+
+1. What exactly do you build for me?
+   Three things: an enquiry sorter, a live quote follow-up list, and a
+   weekly client update. They are built as small n8n workflows on your
+   own account, plus a simple page to show the quote list.
+
+2. Do I need to know anything about n8n or code?
+   No. If you can use your inbox, you can use what we build. We set it
+   up, we write it, and we show you the two or three screens that matter.
+
+3. What does the $1,000 setup include?
+   Everything to get you live: a call to map how enquiries reach you,
+   the three workflows built and tested, the quote list page, connections
+   to your email and website form, and a training call for your team.
+
+4. What does the $400 a month cover?
+   Hosting and upkeep of your workflows, monitoring, small changes, and
+   support during business hours. If a workflow stops, we fix it.
+
+5. Are there any other costs?
+   Yes, one, and it is small. Your n8n workspace and any AI usage are
+   paid to those providers directly, at cost. For most small offices
+   that is around US$25 to US$40 a month. We never mark it up.
+
+6. How long does setup take?
+   Two weeks, from the kickoff call to the training call. Most of that
+   is us building and testing. We need about two hours of your time
+   across the whole two weeks.
+
+7. What do you need from me to start?
+   Access to the mailbox where enquiries land, your website form, and a
+   copy of a few recent quotes so we can match your wording. Plus one
+   45-minute call.
+
+8. Which tools can you connect to?
+   Gmail, Outlook and Microsoft 365, website forms, spreadsheets, Slack
+   and Teams, and most quoting tools that offer an API or a forward.
+   If your freight software has no access at all, we work from email and
+   a spreadsheet instead. It still works.
+
+9. Can it pick up enquiries from email, the website and the phone?
+    Email and website forms, yes, fully. For phone, we capture missed
+   calls and after-hours calls and turn them into the same enquiry list,
+   with a short auto-reply so the caller knows you have it.
+
+10. How does the quote follow-up actually work?
+    Every quote you send is logged. After 2 days it appears on your list
+    as waiting. After 5 days it is flagged red. You see who has gone
+    quiet, and you can send a ready-written nudge in one click.
+
+11. Will it email my customers without me seeing it?
+    Not unless you ask for that. Out of the box, every customer email
+    waits for your approval. Once you trust it, we can switch specific
+    messages to send automatically. Your call, any time.
+
+12. Who owns the workflows and the data?
+    You do. The workflows sit on your n8n account and the data stays in
+    your tools. If you leave us, everything keeps working and stays
+    yours. We do not hold your client list.
+
+13. What is the weekly freight update?
+    One short email to your regular clients, built from a template you
+    approve: space and rate notes, cut-off reminders, anything you want
+    to say that week. You edit it, press send, and it goes to the right
+    list. It takes about five minutes.
+
+14. How small is too small?
+    If you have one person handling quotes and enquiries, you are big
+    enough. We work with offices of 2 to 20 people. Below that, the
+    setup still pays for itself if you send more than about 15 quotes a
+    month.
+
+15. Do you serve my area?
+    We work Australia-wide, remotely. Calls, setup and training all
+    happen over video, and we work in your time zone. If you are in
+    Sydney, we can meet in person.
+
+16. What happens after I pay the setup?
+    You get a kickoff call within 2 business days. We map your enquiry
+    flow on that call, build over the next week and a half, test with
+    real examples, then hand over on the training call. You are live
+    before the second invoice.
+
+17. What if I want changes after it is built?
+    Small changes, like a new field, a new wording, a new follow-up
+    step, are included in the $400. If it is a new workflow, we quote it
+    first and you say yes before we start.
+
+18. Is there a contract or minimum term?
+    No lock-in. Month to month, cancel with 30 days notice. We would
+    rather earn the next month than trap you in it.
+
+19. What if something breaks?
+    Email or call us. We reply within 4 business hours, Monday to
+    Friday, 8:30am to 5:30pm Sydney time. If a workflow is down, we fix
+    it the same day. Support is part of the $400, not an extra.
+
+20. How do I get started?
+    Call +61 2 8000 4127 or email hello@freightdeskworks.com.au with
+    "quote follow-up" in the subject. We will book a free 20-minute call,
+    look at how enquiries reach you now, and tell you honestly whether
+    this will help. If it will not, we will say so.
+
+====================================================================
+GUESSES I MADE
+====================================================================
+
+You did not give these details, so I picked sensible ones. Change any
+that are wrong before you send this out.
+
+- Business name: Freight Desk Works.
+- Email: hello@freightdeskworks.com.au
+- Phone: +61 2 8000 4127 (a demo number, not a real line).
+- Area served: Australia-wide, remote, with in-person meetings in Sydney.
+- Team size: three people.
+- Support hours: Monday to Friday, 8:30am to 5:30pm Sydney time.
+- Support reply time: within 4 business hours.
+- Setup time: two weeks, kickoff call within 2 business days.
+- Follow-up timing: first nudge at 2 days, red flag at 5 days.
+- Included changes: small changes inside the $400; new workflows
+  quoted separately.
+- Contract: month to month, 30 days notice, no lock-in.
+- Third-party cost: about US$25 to US$40 a month for n8n and AI usage,
+  paid by the client at cost.
+- Fit: offices of 2 to 20 people, roughly 15 or more quotes a month.
+- Free first call: 20 minutes, no charge.
+- Currency: all prices in AUD unless stated otherwise.
