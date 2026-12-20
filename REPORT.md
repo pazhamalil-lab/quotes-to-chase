@@ -18,10 +18,39 @@ These passwords are printed in the sign-in page and are only for the fake demo. 
 
 ---
 
+## Help chat (20 Dec 2026)
+
+**Status: DONE and live on the same URL.** It does not use n8n, does not use the `@n8n/chat` package, and needs no external API key.
+
+- A **Freight Desk Works** chat button sits bottom-right on every screen: sign-in, the board, loading, empty and error states. It is mounted at the app root (`src/main.tsx`), so no page can miss it.
+- The panel title is **Freight Desk Works**; the subtitle is `Help chat · answers from our FAQ`.
+- The backend is the public Supabase Edge Function **`help-chat`** (`verify_jwt: false`, `Access-Control-Allow-Origin: *`). It embeds the 20 questions from `faq.txt` and answers them directly, composes the pricing and timing answers from the FAQ facts, does keyword/FAQ matching, and never guesses.
+- A question the FAQ cannot answer gets: *"That's a good question, but I don't want to guess on that one. I'll have the owner get back to you personally within one business day. Could I start with your name?"* It then asks for email and saves the lead in `public.chat_leads`.
+- `chat_leads` has RLS enabled, **no** policies, and no grants to `anon` or `authenticated`; only the function's service role can write. The owner can read it in the Supabase dashboard.
+- The big value-adds: pricing (`$1,000` setup, `$400` a month, third-party cost, no lock-in), timing (two weeks), quote follow-up, ownership, support, tools, area, and contact details all answer from the FAQ. Quick-reply chips cover the four most common questions.
+
+**Evidence**
+- `node scripts/test-chat.mjs` (direct to the function) -> pricing reply starts `Setup is $1,000, then $400 a month.`; timing reply starts `Two weeks...`; phone question returns the contact line; refund question returns the fallback and `state=ask_name`; invalid email stays `state=ask_email`; valid email saves the lead; empty -> `422`; 1001 chars -> `413`; `GET` -> `405`.
+- CORS -> `OPTIONS` returns `204`, `Access-Control-Allow-Origin: *`; a POST with no `apikey` returns `200`, so the chat is genuinely public.
+- Live Playwright run on `https://quotes-to-chase.vercel.app/` -> launcher at `x=1364, y=924` (bottom-right at 1440); panel title `Freight Desk Works`; sending `How much does setup cost?` returns a reply containing `$1,000` and `$400`; the unknown-question flow asks for name, asks for email, saves the lead; the same chat works on the signed-in board; `How long does setup take?` returns `Two weeks`; 375 px has `scrollWidth 375 = innerWidth 375`, panel 351×560 inside the viewport, input font 16 px; console errors `none`.
+- Lead row confirmed in `public.chat_leads` (`Test Lead / test.lead@example.com`), then test leads deleted -> remaining `0`.
+- Live response -> `HTTP 200`, `Content-Type: text/html; charset=utf-8`, `Content-Length: 593425`, SHA-256 `94E265B438930307577F840EC1E43F18B110A109191EF0A67A6D27C696EF2821`; contains `chat-launcher` and `Freight Desk Works`.
+
+**Limits, stated plainly**
+- This is a **FAQ retrieval assistant, not an LLM**. The original n8n workflow used DeepSeek, but the n8n Cloud instance and its DeepSeek credential no longer exist, so no model key was available. It handles paraphrases through intent patterns and synonyms, but it will not converse freely. Adding an LLM later means adding a server-side key and replacing the answer step; the widget and lead flow stay.
+- Leads are saved, but there is **no email or SMS alert**. "The owner will get back to you" holds only if the owner checks `public.chat_leads` in Supabase. Add a notification (Resend, n8n, Slack) before promising a response time to real clients.
+- The endpoint is public and has validation and length caps but no rate limiting.
+- The FAQ says the quote list marks a quote waiting at 2 days and red at 5 days, while the Quotes to Chase board uses a 10-day band. The chat answers from the FAQ (the Freight Desk Works content), not from the board's rule.
+- The n8n instance was checked first as asked: `~/.config/kilo/kilo.jsonc` points the n8n MCP server at `https://hackathon10.app.n8n.cloud/mcp-server/http`; the host, its root, its old chat webhook and the MCP endpoint all returned `404 "No instance here"`, and no `n8n_*` tools were exposed. That is why this is a standalone build.
+
+**Infrastructure note:** the Supabase project had been paused (`status: INACTIVE`) after two months without use. It was restored on 20 Dec; data was intact (13 quotes, 3 offices, 19 events). The live board now shows the current data, including the demo entries added after the October build.
+
+---
+
 ## Status per part
 
 ### 1. A board exists at a real URL: DONE
-- evidence: `curl -D - https://quotes-to-chase.vercel.app` -> `HTTP 200`, `Content-Type: text/html; charset=utf-8`, `Content-Length: 583862`
+- evidence: `curl -D - https://quotes-to-chase.vercel.app` -> `HTTP 200`, `Content-Type: text/html; charset=utf-8`, `Content-Length: 593425` (after the help-chat build)
 - evidence: Playwright `status: 200`, `title: Quotes to Chase`, `url: https://quotes-to-chase.vercel.app/`
 - evidence: `evidence/07-final-board-1440.png`, `evidence/08-final-board-375.png`
 

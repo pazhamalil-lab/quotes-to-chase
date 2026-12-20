@@ -69,7 +69,7 @@ One line per slice: what I did -> the command or action -> what it actually prin
 - Bundle key check -> regex over `dist/index.html` -> one JWT, `role=anon`; `service_role` absent; `SUPABASE_SERVICE_ROLE_KEY` absent; `sb_secret_` appears only in the supabase-js prefix check
 - Signups -> POST `/auth/v1/signup` with a valid-domain address -> `HTTP 500 {"msg":"Database error saving new user"}`; a direct unconfirmed `auth.users` insert -> `ERROR 42501: Sign-ups are closed...`; demo sign-in still `HTTP 200`
 - Logical backup -> `node scripts/export-backup.mjs` -> `evidence/backup-2026-10-26.json`, counts `offices 3, profiles 3, quote_stages 4, quotes 12, quote_events 17, capture_messages 1`, SHA-256 `BD0589B904FBDB5DD8B8C2E41C8DC4D414C695D36CC6B1A2F2B6953D480547A1`
-- Final production HTML -> `curl https://quotes-to-chase.vercel.app` + `Get-FileHash` -> `HTTP 200`, `583862` bytes, SHA-256 `777714F2235BE6E4990102D9CAF3F4DE94EA39C18A683324ACD1018A670A68ED`
+- Live response after help chat -> `curl` -> `HTTP 200`, `593425` bytes, SHA-256 `94E265B438930307577F840EC1E43F18B110A109191EF0A67A6D27C696EF2821`
 - Final data state -> SQL -> A: 9 open rows, total `5899000`, unpriced `1`; B: 1 open row; C: 0
 
 ## Blocked / not proven
@@ -79,3 +79,22 @@ One line per slice: what I did -> the command or action -> what it actually prin
 - Physical phone -> all phone checks used Chromium at 375 px, not a real handset -> `UNVERIFIED: phone`
 - Timed three-minute demo -> not run with a stopwatch -> `UNVERIFIED: demo timing`
 - Nightly `pg_dump` to R2 -> no R2 bucket or database credentials -> `BLOCKED`
+
+## Help chat without n8n (20 Dec)
+
+- Checked the old n8n instance -> `POST https://hackathon10.app.n8n.cloud/mcp-server/http` (MCP initialize from `~/.config/kilo/kilo.jsonc`), `GET /`, and `GET /webhook/b3e78565-.../chat` -> all `HTTP 404 "404 - No instance here"`; no `n8n_*` tools in this session -> old workflow, business name and production chat URL are unreachable
+- Found the Supabase project paused -> `supabase_get_project` -> `status: INACTIVE`; `supabase_restore_project` -> `success`; waited -> `ACTIVE_HEALTHY`; data intact -> `quotes 13, offices 3, profiles 3, events 19, leads 0`
+- Help-chat leads table -> `supabase_apply_migration help_chat_leads` -> `success` (first attempts timed out while the project was paused)
+- Parsed `faq.txt` -> `node scripts/build-faq.mjs` -> `entries 20 ids 1..20`, `faq.ts 5421 bytes`
+- Deployed the FAQ chat backend -> `supabase_deploy_edge_function help-chat` -> `status ACTIVE`, `verify_jwt false`, `version 1`
+- Function tests -> `node scripts/test-chat.mjs` -> pricing `$1,000 / $400`; timing `Two weeks`; phone question returns contact; refund -> fallback `state=ask_name`; bad email stays `ask_email`; good email saves; empty `422`; 1001 chars `413`; GET `405`
+- Lead persisted -> `select ... from public.chat_leads` -> `Test Lead / test.lead@example.com / Do you offer a refund?`; test leads removed later -> remaining `0`
+- Public/CORS check -> `curl -X OPTIONS` -> `204`, `Access-Control-Allow-Origin: *`; POST without apikey -> `200`; auth/anon table privilege on `chat_leads` -> `false / false`, policies `0`
+- Frontend -> added `ChatWidget.tsx`, mounted at the app root in `main.tsx`; `npm run build` -> `591.15 kB`, gzip `170.14 kB`
+- Local browser run -> `node scripts/verify-chat.mjs` on `http://127.0.0.1:5173/` -> launcher `x=1364 y=924` (56×56); title `Freight Desk Works`; pricing reply contains `$1,000` and `$400`; fallback -> name -> email -> saved; board chat `Two weeks`; 375 px `scrollWidth 375 = innerWidth 375`, panel 351×560, input 16px; console errors `none`
+- GitHub -> `git init`, commit `Add Freight Desk Works FAQ help chat`, `gh repo create pazhamalil-lab/quotes-to-chase --public --source . --remote origin --push` -> `https://github.com/pazhamalil-lab/quotes-to-chase`, `[new branch] main -> origin/main`
+- Vercel CLI was logged out -> `vercel deploy --prod` -> `Error: Not authorized`; `vercel login` device flow -> `Congratulations! You are now signed in.`; `vercel whoami` -> `pazhamalil-6566`
+- Production deploy -> `vercel deploy --prod --yes` -> `https://quotes-to-chase.vercel.app` aliased, ready in 19s
+- Live Playwright run -> `APP_URL=https://quotes-to-chase.vercel.app/ node scripts/verify-chat.mjs` -> status `200`; pricing reply includes `$1,000` and `$400`; fallback -> name -> email -> saved; board `$69,070` / 10 rows; `Two weeks`; mobile metrics pass; console errors `none`
+- Live response -> `curl` -> `HTTP 200`, `text/html; charset=utf-8`, `593425` bytes, SHA-256 `94E265B438930307577F840EC1E43F18B110A109191EF0A67A6D27C696EF2821`; markers `chat-launcher` and `Freight Desk Works` present
+- Screenshots -> `evidence/13`–`18`; `test-chat.mjs` uses a forced IP only because the local router's DNS still cached the paused state; the normal resolver later recovered
