@@ -1,4 +1,4 @@
-import { chromium } from 'playwright-core'
+﻿import { chromium } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
 
 const APP_URL = process.env.APP_URL ?? 'http://127.0.0.1:5173/'
@@ -40,6 +40,7 @@ await page.screenshot({ path: `${OUT}/13-chat-closed-signin-1440.png` })
 
 await launcher.click()
 await page.getByRole('dialog', { name: 'Freight Desk Works help chat' }).waitFor()
+await page.waitForTimeout(400)
 console.log('chat title:', await page.locator('.chat-title').innerText())
 console.log('chat subtitle:', await page.locator('.chat-subtitle').innerText())
 await page.screenshot({ path: `${OUT}/14-chat-open-signin-1440.png` })
@@ -50,6 +51,7 @@ await waitForReply(1, '$1,000')
 const pricingReply = await page.locator('.chat-bubble-bot').last().innerText()
 console.log('pricing reply starts:', JSON.stringify(pricingReply.slice(0, 120)))
 console.log('pricing reply mentions $400:', pricingReply.includes('$400'))
+await page.waitForTimeout(600)
 await page.screenshot({ path: `${OUT}/15-chat-pricing-1440.png` })
 
 // Unknown question -> fallback -> name -> email -> saved lead
@@ -70,6 +72,7 @@ await page.locator('#help-chat-input').fill('test.lead@example.com')
 await page.locator('.chat-send').click()
 await waitForReply(count, "I've saved your question")
 console.log('lead saved reply: yes')
+await page.waitForTimeout(600)
 await page.screenshot({ path: `${OUT}/16-chat-lead-1440.png` })
 
 await page.getByRole('button', { name: 'Close chat' }).click()
@@ -85,6 +88,7 @@ await page.locator('#help-chat-input').fill('How long does setup take?')
 await page.locator('.chat-send').click()
 await waitForReply(count, 'Two weeks')
 console.log('board chat reply includes Two weeks: yes')
+await page.waitForTimeout(600)
 await page.screenshot({ path: `${OUT}/17-chat-on-board-1440.png` })
 
 await page.setViewportSize({ width: 375, height: 812 })
@@ -107,3 +111,4 @@ await page.screenshot({ path: `${OUT}/18-chat-mobile-375.png`, fullPage: false }
 
 console.log('console errors:', errors.length ? JSON.stringify(errors) : 'none')
 await browser.close()
+
