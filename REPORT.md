@@ -21,6 +21,7 @@ These passwords are printed in the sign-in page and are only for the fake demo. 
 ## Help chat (20 Dec 2026)
 
 **Status: DONE and live on the same URL.** It does not use n8n, does not use the `@n8n/chat` package, and needs no external API key.
+Code: https://github.com/pazhamalil-lab/quotes-to-chase (public, `main`).
 
 - A **Freight Desk Works** chat button sits bottom-right on every screen: sign-in, the board, loading, empty and error states. It is mounted at the app root (`src/main.tsx`), so no page can miss it.
 - The panel title is **Freight Desk Works**; the subtitle is `Help chat · answers from our FAQ`.
